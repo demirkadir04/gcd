@@ -1,0 +1,26 @@
+/**
+ * Calculates the Greatest Common Divisor (GCD / EBOB)
+ * by starting from the smaller number and iterating backwards.
+ */
+public class GcdCalculator {
+
+    public static void main(String[] args) {
+
+        int n1 = 24;
+        int n2 = 18;
+        int gcd = 1;
+
+        // Start from the smaller number
+        int k = (n1 < n2) ? n1 : n2;
+
+        while (k >= 1) {
+            if (n1 % k == 0 && n2 % k == 0) {
+                gcd = k;
+                break; // first common divisor is the GCD
+            }
+            k--;
+        }
+
+        System.out.println("GCD: " + gcd);
+    }
+}
